@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Fire Community Cup</title>
+<meta name="claude:search" content="Mobile tournament site for the Free Fire Community Cup, a community-run squad esports event on 20 December 2026 with 25,000 rupees per winning player and 1,00,000 rupees for the winning squad. Players register with Google, an in-game name and Free Fire UID. Black and orange esports look with a live countdown, rules, FAQ and a demo mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070a;--card:#0e0e13;--line:#2b2b35;--or:#ff7a00;--go:#ffc61a;--te:#19d6c9;--pu:#8a4dff;--tx:#f5f5f5;--mu:#a9a9b6;--err:#ff6b6b;--ok:#5ee08a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{margin:0;color:var(--tx);font:16px/1.55 Hind,system-ui,sans-serif;background:radial-gradient(800px 420px at 90% 0,rgba(255,122,0,.2),transparent 60%),radial-gradient(600px 500px at 0 35%,rgba(138,77,255,.13),transparent 60%),var(--bg);padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+h1,h2,.h,.btn,nav a,.fact b,.cd b,.code{font-family:"Saira Condensed",Impact,sans-serif;font-style:italic}
+h1,h2{font-weight:800;margin:0}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#000,#0b0805);border-bottom:2px solid var(--or);box-shadow:0 4px 18px rgba(255,122,0,.25);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;gap:2px;overflow-x:auto;padding:0 8px;scrollbar-width:none}nav a{flex:none;color:var(--tx);text-decoration:none;padding:13px 12px;font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.03em}
+nav a:hover{color:var(--go)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.demo-bar{background:var(--go);color:#000;font-weight:600;padding:6px 12px;font-size:14px;display:none;text-align:center}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.poster{display:block;width:100%;max-width:680px;height:auto;margin:0 auto 14px;border:1px solid rgba(255,198,26,.45);box-shadow:0 0 30px rgba(255,122,0,.3)}
+.hero .poster{margin-bottom:0;border-top:0}
+.rib{display:inline-block;background:linear-gradient(90deg,var(--or),var(--go));color:#000;font:800 italic 26px "Saira Condensed",sans-serif;padding:3px 26px 3px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);margin:0 0 12px}
+.tag{display:inline-block;color:var(--go);font-weight:600;border-left:4px solid var(--or);padding-left:8px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.hero{padding-bottom:6px}.hero h1{font-size:36px;line-height:1.05;margin:2px 0 0}.hero .wrap{padding-top:14px}
+.gold{background:linear-gradient(180deg,#fff2b0,var(--go) 45%,var(--or));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(255,122,0,.45))}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fact,.panel{background:linear-gradient(135deg,#1a130a,#0a0a0e);border:1px solid rgba(255,122,0,.6);padding:10px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));box-shadow:0 0 16px rgba(255,122,0,.22)}
+.fact b{display:block;font-size:26px;line-height:1.1;font-weight:800}.fact span{color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cd{display:flex;gap:8px;margin:8px 0 14px}.cd div{flex:1;text-align:center;padding:8px 0;background:#0a0a0e;border:1px solid var(--go);transform:skewX(-8deg);box-shadow:0 0 12px rgba(255,198,26,.2)}
+.cd b{display:block;font-size:30px;font-weight:800;color:var(--go);transform:skewX(8deg)}.cd span{font-size:12px;color:var(--mu);display:block;transform:skewX(8deg)}
+.btn{appearance:none;border:0;cursor:pointer;background:linear-gradient(180deg,var(--go),var(--or));color:#000;font-weight:800;font-size:22px;padding:12px 24px;min-height:50px;text-transform:uppercase;letter-spacing:.03em;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:0 0 18px rgba(255,122,0,.5)}
+.btn.alt{background:#fff}.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line);clip-path:none;font-size:18px;box-shadow:none}.btn:disabled{opacity:.5;filter:grayscale(.6);cursor:not-allowed}.big{width:100%}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.chips{display:grid;gap:10px;margin:8px 0}.chip{display:flex;gap:12px;align-items:center;border:1px solid var(--te);background:linear-gradient(90deg,rgba(25,214,201,.14),rgba(25,214,201,.03));padding:12px 14px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);font:800 italic 22px "Saira Condensed",sans-serif;text-transform:uppercase}
+.chip em{font-style:normal;color:var(--te)}
+.meter{height:12px;background:#15151b;border:1px solid var(--te);margin:8px 0 4px;transform:skewX(-20deg)}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--te),var(--go));transition:width .4s}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row span:first-child{color:var(--mu)}
+.prizes{display:grid;gap:10px;margin:6px 0}.panel b{display:block;font:800 italic 44px/1.05 "Saira Condensed",sans-serif}.panel span{color:var(--mu);text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+.tbd{color:var(--mu);font-style:italic}ul.rules{padding-left:20px;margin:0}ul.rules li{margin:6px 0}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(180deg,#0b0805,#000);border-top:2px solid var(--or);box-shadow:0 -4px 18px rgba(255,122,0,.25);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}.bar .btn{flex:1;max-width:380px}
+.toast{position:fixed;z-index:30;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(92vw,420px);background:#1a1005;border:1px solid var(--go);box-shadow:0 0 18px rgba(255,198,26,.3);padding:10px 36px 10px 12px;display:none;font-weight:600}
+.toast small{display:block;color:var(--go);font-weight:400}.toast button{position:absolute;right:2px;top:2px;width:40px;height:40px;background:none;border:0;color:var(--tx);font-size:22px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}
+.sheet{background:linear-gradient(180deg,#14100a,#0b0b0f);border-top:3px solid var(--or);box-shadow:0 -6px 30px rgba(255,122,0,.3);width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:30px;color:var(--go)}
+label{display:block;margin:12px 0 4px;font-weight:600}input[type=text]{width:100%;background:#000;color:var(--tx);border:1px solid #4a4a55;padding:12px;font:inherit;min-height:48px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0}.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--or)}
+.err{color:var(--err);min-height:20px;margin:6px 0;font-size:15px}.note{color:var(--mu);font-size:14px}.ok{color:var(--ok)}
+.g{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;font:600 17px Hind,sans-serif;border:0;min-height:48px;width:100%;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);padding:14px}.code{font-size:32px;font-weight:800;color:var(--go)}
+footer{padding:20px 16px;color:var(--mu);font-size:13px;text-align:center}footer a{color:var(--go)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style></head><body>
+<header><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#schedule">Schedule</a><a href="#prize">Prizes</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a href="#my">My Registration</a></nav></header>
+<div class="demo-bar" id="demoBar">Demo Mode: sample data only, nothing is sent to a server. <button class="btn ghost" id="demoPop" style="min-height:36px;padding:4px 10px;font-size:15px;color:#000;border-color:#000">Play sample popups</button></div>
+<div class="hero"><img class="poster" src="hero.jpg" alt="Free Fire Community Cup: ₹25,000 per winning player, 20 Dec 2026, 8:30 PM IST" width="960" height="540">
+<div class="wrap"><span class="tag">Community Tournament</span><h1 id="tName"></h1>
+<div class="facts"><div class="fact"><b class="gold" id="fPrize"></b><span>Per winning player</span></div><div class="fact"><b class="gold" id="fSquad"></b><span>Winning squad</span></div><div class="fact"><b id="fDate"></b><span id="fTime"></span></div><div class="fact"><b><span id="count" style="font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">0</span>/<span id="limit" style="font-size:inherit;color:inherit;text-transform:none;letter-spacing:0">55</span></b><span>Players registered</span></div></div>
+<div class="cd" id="cd" aria-live="off"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div></div>
+<p class="note" id="feeNote"></p><button class="btn big" data-reg>Register Now</button></div></div>
+<main class="wrap">
+<section id="overview"><span class="rib">Squad Format</span><img class="poster" src="format.jpg" alt="Free Fire Community Cup squad format: 4 players per team, 55 player registration limit" width="960" height="540" loading="lazy">
+<div class="chips"><div class="chip"><em>4</em> Players per team</div><div class="chip"><em>55</em> Player registration limit</div></div>
+<div class="meter" aria-hidden="true"><i id="meterFill"></i></div><p class="note"><b id="slotsLeft">55</b> slots left</p></section>
+<section id="schedule"><span class="rib">Match Night</span><img class="poster" src="night.jpg" alt="Free Fire Community Cup Match Night, 20 December 2026, 8:30 PM IST" width="960" height="540" loading="lazy">
+<div class="row"><span>Match day</span><b id="sDay"></b></div><div class="row"><span>Time</span><b id="sTime"></b></div><div class="row"><span>Team size</span><b data-cfg="teamSize"></b></div><div class="row"><span>Registration limit</span><b data-cfg="slotLimit"></b></div><div class="row"><span>Entry fee</span><b data-cfg="entryFee"></b></div></section>
+<section id="prize"><span class="rib">Prizes</span><img class="poster" src="prize.jpg" alt="Free Fire Community Cup prizes: ₹25,000 per winning player and ₹1,00,000 for the winning squad" width="960" height="540" loading="lazy">
+<div class="prizes"><div class="panel"><b class="gold" id="pTotal"></b><span>Per winning player</span></div><div class="panel"><b class="gold" id="pSquad"></b><span>For the winning squad</span></div></div><div id="split"></div></section>
+<section id="rules"><span class="rib">Rules</span><ul class="rules" id="ruleList"></ul></section>
+<section id="faq"><span class="rib">FAQ</span><div id="faqList"></div></section>
+<section id="my"><span class="rib">My Registration</span><div id="myBox"></div></section>
+</main>
+<footer id="foot">Free Fire Community Cup is a Community Tournament. Not affiliated with Garena.<br><a id="modeLink" href="?demo=1">Open Demo Mode</a></footer>
+<div class="bar"><button class="btn" data-reg id="barBtn">Register Now</button></div>
+<div class="toast" id="toast" role="status"><span id="toastTx"></span><small id="toastTag"></small><button id="toastX" aria-label="Close popup">×</button></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script>
+const C=window.APP_CONFIG,$=s=>document.querySelector(s),P=new URLSearchParams(location.search);
+const hasKeys=!!(C.supabaseUrl&&C.supabaseAnonKey&&window.supabase);
+const demo=!hasKeys||P.has('demo'),failNet=P.has('fail');
+const sb=(!demo)?supabase.createClient(C.supabaseUrl,C.supabaseAnonKey):null;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let st={user:null,regs:[]};try{st=JSON.parse(localStorage.getItem('ffcc_demo'))||st}catch(e){}
+const act=()=>st.regs.filter(r=>r.status!=='rejected').length;
+const save=()=>{try{localStorage.setItem('ffcc_demo',JSON.stringify(st))}catch(e){}};
+const api=demo?{
+ async user(){return st.user},
+ async signIn(){st.user={email:'demo.player@example.com'};save()},
+ async signOut(){st.user=null;save()},
+ async mine(){return st.regs.find(r=>r.owner===st.user.email)||null},
+ async register(d){await wait(350);if(failNet)throw{code:'net'};if(LIMIT&&act()>=LIMIT)throw{code:'full'};
+  if(st.regs.some(r=>r.uid===d.uid))throw{code:'dup_uid'};
+  if(st.regs.some(r=>r.owner===st.user.email))throw{code:'dup_user'};
+  if(!/^\d{12}$/.test(d.payment_utr||''))throw{code:'bad_utr'};if(st.regs.some(x=>x.payment_utr===d.payment_utr&&x.status!=='rejected'))throw{code:'dup_utr'};
+  const r={...d,status:'payment_submitted',owner:st.user.email,email:st.user.email,id:'d'+Date.now(),reg_code:'FFCC-'+Math.random().toString(36).slice(2,8).toUpperCase()};
+  st.regs.push(r);save();return r},
+ async update(n){await wait(250);if(failNet)throw{code:'net'};const r=st.regs.find(r=>r.owner===st.user.email);r.ingame_name=n;save();return r},
+ async count(){return act()},
+ async mRegister(d){await wait(350);if(failNet)throw{code:'net'};if(LIMIT&&act()>=LIMIT)throw{code:'full'};
+  if(st.regs.some(r=>r.uid===d.uid))throw{code:'dup_uid'};
+  if(st.regs.some(r=>r.child_email===d.child_email))throw{code:'dup_user'};
+  if(!/^\d{12}$/.test(d.payment_utr||''))throw{code:'bad_utr'};if(st.regs.some(x=>x.payment_utr===d.payment_utr&&x.status!=='rejected'))throw{code:'dup_utr'};
+  const r={...d,status:'payment_submitted',id:'d'+Date.now(),reg_code:'FFCC-'+Math.random().toString(36).slice(2,8).toUpperCase(),token:'t'+Math.random().toString(36).slice(2)};st.regs.push(r);save();return{id:r.id,reg_code:r.reg_code,token:r.token}},
+ async mGet(c,t){return st.regs.find(r=>r.reg_code===c&&r.token===t)||null},
+ async mUpdate(c,t,n){await wait(250);if(failNet)throw{code:'net'};const r=st.regs.find(r=>r.reg_code===c&&r.token===t);if(!r)throw{code:'net'};r.ingame_name=n;save()},
+ async pay(utr){await wait(350);if(failNet)throw{code:'net'};if(!/^\d{12}$/.test(utr))throw{code:'bad_utr'};const r=st.regs.find(x=>x.id===mine.id);if(!r)throw{code:'net'};
+  if(!['pending_payment','rejected'].includes(r.status||'pending_payment'))throw{code:'state'};
+  if(st.regs.some(x=>x.id!==r.id&&x.payment_utr===utr&&x.status!=='rejected'))throw{code:'dup_utr'};
+  r.status='payment_submitted';r.payment_utr=utr;save();return r.status},
+ async review(s){const r=st.regs.find(x=>x.id===mine.id);r.status=s;save();return s}
+}:{
+ async user(){const{data}=await sb.auth.getSession();return data.session?.user||null},
+ async signIn(){try{sessionStorage.setItem('ffcc_open','1')}catch(e){}await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})},
+ async signOut(){await sb.auth.signOut()},
+ async mine(){const{data,error}=await sb.from('registrations').select('*').maybeSingle();if(error)throw{code:'net'};return data},
+ async register(d){let res;try{res=await sb.rpc('register_google',{p_name:d.ingame_name,p_uid:d.uid,p_two:d.two_month_confirmed,p_pub:d.show_name_public,p_utr:d.payment_utr})}catch(e){throw{code:'net'}}
+  if(res.error){const t=res.error.message||'';for(const k of ['full','dup_uid','dup_user','dup_utr','bad_utr'])if(t.includes(k))throw{code:k};if(res.error.code==='23505')throw{code:'dup_user'};throw{code:'net'}}
+  const x=res.data[0],u=await api.user();return{id:x.out_id,reg_code:x.out_code,status:'payment_submitted',ingame_name:d.ingame_name,uid:d.uid,email:u?u.email:''}},
+ async update(n){let res;try{res=await sb.from('registrations').update({ingame_name:n}).eq('user_id',(await api.user()).id).select().single()}catch(e){throw{code:'net'}}if(res.error)throw{code:'net'};return res.data},
+ async count(){const{data,error}=await sb.rpc('registration_count');if(error)throw error;return data},
+ async mRegister(d){let res;try{res=await sb.rpc('register_manual',{p_name:d.ingame_name,p_uid:d.uid,p_parent:d.parent_email,p_child:d.child_email,p_two:d.two_month_confirmed,p_pub:d.show_name_public,p_utr:d.payment_utr})}catch(e){throw{code:'net'}}
+  if(res.error){const m=res.error.message||'';if(m.includes('dup_utr'))throw{code:'dup_utr'};if(m.includes('bad_utr'))throw{code:'bad_utr'};if(m.includes('full'))throw{code:'full'};if(m.includes('dup_uid'))throw{code:'dup_uid'};if(m.includes('dup_user'))throw{code:'dup_user'};throw{code:'net'}}
+  const x=res.data[0];return{id:x.out_id,reg_code:x.out_code,token:x.out_token}},
+ async mGet(c,t){const res=await sb.rpc('manual_get',{p_code:c,p_token:t});if(res.error)throw{code:'net'};const x=(res.data||[])[0];return x?{id:x.out_id,reg_code:x.out_code,ingame_name:x.out_name,uid:x.out_uid,parent_email:x.out_parent,child_email:x.out_child,status:x.out_status}:null},
+ async mUpdate(c,t,n){let res;try{res=await sb.rpc('manual_update',{p_code:c,p_token:t,p_name:n})}catch(e){throw{code:'net'}}if(res.error)throw{code:'net'}},
+ async pay(utr){const m=mine.manual?mSaved():null;let res;try{res=await sb.rpc('submit_payment',{p_utr:utr,p_code:m?m.code:null,p_token:m?m.token:null})}catch(e){throw{code:'net'}}
+  if(res.error){const t=res.error.message||'';for(const k of ['bad_utr','dup_utr','bad_state','full'])if(t.includes(k))throw{code:k==='bad_state'?'state':k};throw{code:'net'}}return 'payment_submitted'}
+};
+const MK='ffcc_manual',mSaved=()=>{try{return JSON.parse(localStorage.getItem(MK))}catch(e){return null}};
+const GM=/^[a-z0-9.]{6,30}@gmail\.com$/i;
+async function updName(n){if(mine.manual){const m=mSaved();await api.mUpdate(m.code,m.token,n);return{...mine,ingame_name:n}}return api.update(n)}
+const MSG={bad_utr:'UTR must be exactly 12 digits.',dup_utr:'This UTR is already used for another entry.',state:'This payment cannot be submitted right now.',full:'Registration is full. The player limit has been reached.',dup_mail:'This child Gmail already has a registration.',dup_uid:'This Free Fire UID is already registered. Each UID can enter once.',dup_user:'You already have a registration. Open My Registration to see it.',net:'Network problem. Your registration was not saved. Check your connection and try again.'};
+// static content
+const d0=new Date(C.startISO),IST={timeZone:'Asia/Kolkata'};
+$('#tName').textContent=C.name;if(C.entryFee)$('#feeNote').textContent='Entry fee '+C.entryFee+' · pay by UPI QR first, then register · entry is confirmed after organizer approval';$('#fPrize').textContent=C.prizePerPlayer;$('#pTotal').textContent=C.prizePerPlayer;$('#fSquad').textContent=C.prizeSquad;$('#pSquad').textContent=C.prizeSquad;
+const dShort=d0.toLocaleDateString('en-IN',{...IST,day:'numeric',month:'short',year:'numeric'});
+const tStr=d0.toLocaleTimeString('en-IN',{...IST,hour:'numeric',minute:'2-digit',hour12:true}).toUpperCase()+' IST';
+$('#fDate').textContent=dShort;$('#fTime').textContent=tStr;$('#sTime').textContent=tStr;
+$('#sDay').textContent=d0.toLocaleDateString('en-IN',{...IST,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('[data-cfg]').forEach(e=>{const v=C[e.dataset.cfg];if(v==null){e.textContent='To be announced';e.className='tbd'}else e.textContent=e.dataset.cfg==='slotLimit'?v+' players':v});
+$('#split').innerHTML='';
+(C.prizeSplit||[]).forEach(p=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span></span><b></b>';r.children[0].textContent=p.place;r.children[1].textContent=p.prize;$('#split').append(r)});
+C.rules.forEach(t=>{const l=document.createElement('li');l.textContent=t;$('#ruleList').append(l)});
+C.faq.forEach(f=>{const d=document.createElement('details');d.innerHTML='<summary></summary><p></p>';d.children[0].textContent=f.q;d.children[1].textContent=f.a;$('#faqList').append(d)});
+function tick(){let s=Math.max(0,Math.floor((d0-Date.now())/1000));
+ $('#cd-d').textContent=Math.floor(s/86400);$('#cd-h').textContent=Math.floor(s%86400/3600);$('#cd-m').textContent=Math.floor(s%3600/60);$('#cd-s').textContent=s%60}
+tick();setInterval(tick,1000);
+if(demo){$('#demoBar').style.display='block';$('#modeLink').textContent=hasKeys?'Back to live site':'Live mode needs Supabase keys (see README)';$('#modeLink').href=hasKeys?location.pathname:'#'}
+// popup
+let q=[],showing=false,timer;const seen=new Set();
+function pop(id,label,isDemo){if(seen.has(id))return;seen.add(id);if(q.length<3)q.push({label,isDemo});next()}
+function next(){if(showing||!q.length)return;showing=true;const p=q.shift();
+ $('#toastTx').textContent=p.label?p.label+' की एंट्री कन्फर्म हुई 🎮':'एक नए खिलाड़ी ने रजिस्टर किया 🎮';
+ $('#toastTag').textContent=p.isDemo?'Demo activity':'';$('#toast').style.display='block';timer=setTimeout(hide,5000)}
+function hide(){clearTimeout(timer);$('#toast').style.display='none';showing=false;setTimeout(next,600)}
+$('#toastX').onclick=hide;
+let demoTimer=null;const SAMPLE=['Shadow','NightFury','Raven','Blaze','Ghost','Viper'];
+$('#demoPop').onclick=()=>{if(demoTimer){clearInterval(demoTimer);demoTimer=null;$('#demoPop').textContent='Play sample popups';return}
+ $('#demoPop').textContent='Stop sample popups';let i=0;const go=()=>pop('demo'+Date.now()+i,i%3==2?null:SAMPLE[i%SAMPLE.length],true);go();i++;demoTimer=setInterval(()=>{go();i++},6500)};
+let cnt=0;const LIMIT=C.slotLimit||0;
+function applyCount(){$('#count').textContent=cnt;if(!LIMIT)return;const full=cnt>=LIMIT;$('#limit').textContent=LIMIT;$('#meterFill').style.width=Math.min(100,cnt/LIMIT*100)+'%';$('#slotsLeft').textContent=Math.max(0,LIMIT-cnt);
+ document.querySelectorAll('[data-reg]').forEach(b=>{const x=full&&!mine;b.disabled=x;b.textContent=x?'Registration Full':'Register Now'})}
+async function refreshCount(){try{cnt=await api.count();applyCount()}catch(e){}}
+if(!demo){sb.channel('feed').on('postgres_changes',{event:'INSERT',schema:'public',table:'registration_feed'},p=>{refreshCount();if(p.new&&p.new.id!==myId)pop(p.new.id,p.new.label,false)}).subscribe()}
+// auth + my registration
+let me=null,mine=null,myId=null;
+async function load(){try{me=await api.user();mine=me?await api.mine():null;if(!mine){const m=mSaved();if(m){mine=await api.mGet(m.code,m.token);if(mine)mine.manual=true}}}catch(e){me=me||null;mine=null}myId=mine&&mine.id;renderMy();refreshCount()}
+function renderMy(){const b=$('#myBox');b.innerHTML='';
+ if(!me&&!mine){b.innerHTML='<p>Sign in to see your entry.</p>';b.append(btn('Continue with Google','g',openReg));return}
+ if(!mine){b.innerHTML='<p>No registration yet for '+esc(me.email)+'.</p>';b.append(btn('Register Now','btn big',openReg));b.append(out());return}
+ b.innerHTML='<div class="card"><span class="note">Registration ID</span><div class="code"></div><div class="row"><span>UID</span><b id="mU"></b></div><div class="row"><span>Status</span><b id="mS"></b></div><div id="mRows"></div><label for="mN">In-game name</label><input type="text" id="mN" maxlength="20"><div class="err" id="mErr" role="alert"></div></div>';
+ b.querySelector('.code').textContent=mine.reg_code;$('#mU').textContent=mine.uid;$('#mS').textContent=SL[mine.status||'pending_payment'];const em=(l,v)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span></span><b style="word-break:break-all"></b>';r.children[0].textContent=l;r.children[1].textContent=v;$('#mRows').append(r)};
+ if(mine.manual){em('Parent Gmail',mine.parent_email);em('Child Gmail',mine.child_email)}else em('Email',mine.email||me.email);$('#mN').value=mine.ingame_name;
+ const s=btn('Save name','btn',async()=>{const n=$('#mN').value.trim(),e=$('#mErr');if(n.length<2||n.length>20){e.textContent='Name must be 2 to 20 characters.';return}
+  s.disabled=true;e.textContent='';try{mine=await updName(n);e.className='err ok';e.textContent='Name updated.'}catch(x){e.className='err';e.textContent=MSG[x.code]||MSG.net}s.disabled=false});
+ b.firstChild.append(s);
+ if(['pending_payment','rejected'].includes(mine.status||'pending_payment')){const pb=btn('Pay '+C.entryFee,'btn big',payStep);pb.style.marginTop='12px';b.firstChild.append(pb)}
+ if(demo&&mine.status==='payment_submitted'){const n=document.createElement('p');n.className='note';n.textContent='Demo preview of the Telegram bot buttons (live: you approve in Telegram):';b.firstChild.append(n);[['approved','Demo admin: Approve'],['rejected','Demo admin: Reject']].forEach(([k,t])=>{const x=btn(t,'btn ghost',async()=>{await api.review(k);mine.status=k;renderMy();refreshCount()});x.style.marginTop='6px';b.firstChild.append(x)})}
+ b.append(out())}
+function out(){const o=mine&&mine.manual?btn('Remove from this device','btn ghost',async()=>{try{localStorage.removeItem(MK)}catch(e){}mine=null;await load()}):btn('Sign out','btn ghost',async()=>{await api.signOut();await load()});o.style.marginTop='12px';return o}
+function btn(t,c,f){const e=document.createElement('button');e.className=c;if(c==='g')e.innerHTML='<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>'+t+'</span>';else e.textContent=t;e.onclick=f;return e}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// modal
+function close(){fl={c:'',p:''};$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+async function openReg(){await load();const s=$('#sheet');$('#modal').classList.add('on');
+ const head='<h2 id="mTitle" style="color:var(--or)">Register Now</h2>';
+ if(!mine&&LIMIT&&cnt>=LIMIT){s.innerHTML=head+'<p>Registration is full: all '+LIMIT+' player slots are taken.</p>';s.append(btn('Close','btn ghost',close));return}
+ if(mine){s.innerHTML=head+'<p>You are already registered. ID: <b>'+esc(mine.reg_code)+'</b></p>';s.append(btn('Close','btn ghost',close));return}
+ if(!payUtr())return payStep(true);
+ if(!me){s.innerHTML=head+'<p>Sign in first. Google opens its own screen to choose your account.</p>';
+  s.append(btn(demo?'Continue with Google (demo sign-in)':'Continue with Google','g',async()=>{await api.signIn();if(demo){await load();openReg()}}));
+  s.insertAdjacentHTML('beforeend','<p class="note">This site never asks for your Gmail password, OTP or recovery code.</p><p class="note" style="text-align:center;margin:14px 0 8px">Cannot sign in with Google (for example, under age)?</p>');s.append(btn('Register with parent + child Gmail','btn alt big',()=>emailStep('c')));s.append(btn('Cancel','btn ghost',close));return}
+ s.innerHTML=head+'<p class="note">Signed in with Google. Email confirmed: <b>'+esc(me.email)+'</b></p><label for="fN">In-game name</label><input type="text" id="fN" maxlength="20" autocomplete="off"><label for="fU">Free Fire UID</label><input type="text" id="fU" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="8 to 12 digits">'+
+ (C.requireTwoMonthGmail?'<label class="chk"><input type="checkbox" id="fT"><span>मैं पुष्टि करता/करती हूँ कि मेरे Free Fire अकाउंट से जुड़ा Gmail इस फ़ोन में कम से कम दो महीने से लॉगिन है।</span></label><p class="note">This is your own confirmation. We do not verify it.</p>':'')+
+ '<label class="chk"><input type="checkbox" id="fP"><span>Show my in-game name in the live registration popup (optional)</span></label><div class="err" id="fErr" role="alert"></div>';s.querySelector('h2').after(utrBar());
+ const go=btn('Confirm Registration','btn big',async()=>{const n=$('#fN').value.trim(),u=$('#fU').value.trim(),e=$('#fErr');e.textContent='';
+  if(n.length<2||n.length>20)return e.textContent='Enter your in-game name (2 to 20 characters).';
+  if(!/^\d{8,12}$/.test(u))return e.textContent='UID must be 8 to 12 digits, numbers only.';
+  if(C.requireTwoMonthGmail&&!$('#fT').checked)return e.textContent='Please tick the confirmation to continue.';
+  go.disabled=true;go.textContent='Saving...';
+  try{const r=await api.register({ingame_name:n,uid:u,two_month_confirmed:C.requireTwoMonthGmail?true:false,show_name_public:$('#fP').checked,payment_utr:payUtr()});
+   mine=r;myId=r.id;seen.add(r.id);savedScreen(s);renderMy();refreshCount()}
+  catch(x){e.textContent=MSG[x.code]||MSG.net;go.disabled=false;go.textContent='Confirm Registration'}});
+ s.append(go);s.append(btn('Cancel','btn ghost',close));$('#fN').focus()}
+const SL={pending_payment:'Payment pending',payment_submitted:'Payment under review',approved:'Approved ✅ Entry confirmed',rejected:'Payment rejected: resubmit'};
+let pm=null;const payUtr=()=>{try{return localStorage.getItem('ffcc_pay')||pm}catch(e){return pm}};
+const setPay=u=>{pm=u;try{localStorage.setItem('ffcc_pay',u)}catch(e){}};const clearPay=()=>{pm=null;try{localStorage.removeItem('ffcc_pay')}catch(e){}};
+function utrBar(){const d=document.createElement('p');d.className='note';d.innerHTML='Payment UTR: <b id="uShow"></b> ';d.querySelector('#uShow').textContent='••••••••'+(payUtr()||'').slice(-4);const c=btn('Change','btn ghost',()=>payStep(true));c.style.cssText='min-height:32px;padding:2px 10px;font-size:15px';d.append(c);return d}
+function savedScreen(s){clearPay();s.innerHTML='<h2 style="color:var(--ok)">Registration saved</h2><p>Your Registration ID:</p><div class="code" id="okCode"></div><p class="note">Your payment is under review. Your entry is confirmed after the organizer approves it. The status shows in My Registration.</p>';$('#okCode').textContent=mine.reg_code;s.append(btn('Done','btn big',()=>{close();location.hash='#my'}))}
+function payStep(first){first=first===true;const s=$('#sheet');$('#modal').classList.add('on');const upi=C.upiId||(demo?'demo@upi':'');
+ s.innerHTML='<h2 id="mTitle">'+(first?'Step 1: Pay entry fee':'Pay entry fee')+'</h2><div class="panel" style="margin:8px 0"><b class="gold" id="pAmt"></b><span>Entry fee'+(first?'':' · Reg ID <span id="pCode"></span>')+'</span></div>'+(demo?'<p class="note" style="color:var(--go)">Demo Mode: this QR is real. Do not pay from the demo; nothing is recorded.</p>':'')+'<div id="qr" style="background:#fff;padding:10px;width:fit-content;margin:8px auto;line-height:0"></div><p class="note" style="text-align:center" id="upiLine"></p><div id="payLink"></div><div id="uBox"><label for="uU">12-digit UTR / transaction ID</label><input type="text" id="uU" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="After paying, enter UTR"><p class="note">Pay exactly '+C.entryFee+'. The organizer checks the UTR in the UPI app before approving.</p><div class="err" id="uErr" role="alert"></div></div>';
+ $('#pAmt').textContent=C.entryFee;if(!first)$('#pCode').textContent=mine.reg_code;if(first&&payUtr())$('#uU').value=payUtr();
+ if(!upi){$('#qr').remove();$('#uBox').remove();$('#upiLine').textContent='The organizer has not set up payment details yet. Please try again later.'}
+ else{const link='upi://pay?pa='+encodeURIComponent(upi)+'&pn='+encodeURIComponent(C.payeeName)+'&am='+C.entryFeeAmount+'&cu=INR&tn='+encodeURIComponent(first?'FFCC-ENTRY':mine.reg_code);
+  try{const q=qrcode(0,'M');q.addData(link);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:5,margin:0,scalable:true});const sv=$('#qr svg');sv.style.width='220px';sv.style.height='220px'}catch(e){$('#qr').remove()}
+  $('#upiLine').textContent='UPI ID: '+upi;const a=document.createElement('a');a.href=link;a.className='btn big';a.textContent='Pay with UPI app';a.style.cssText='display:block;text-align:center;text-decoration:none;line-height:26px';$('#payLink').append(a);
+  const go=btn(first?'Save UTR & continue':'Submit payment','btn big',async()=>{const u=$('#uU').value.trim(),e=$('#uErr');e.textContent='';if(!/^\d{12}$/.test(u))return e.textContent=MSG.bad_utr;
+   if(first){setPay(u);return openReg()}
+   go.disabled=true;go.textContent='Submitting...';
+   try{await api.pay(u);mine.status='payment_submitted';s.innerHTML='<h2 style="color:var(--ok)">Payment submitted</h2><p>The organizer will check your payment. Your entry is confirmed after approval. See the status in My Registration.</p>';s.append(btn('Done','btn big',()=>{close();location.hash='#my'}));renderMy()}
+   catch(x){e.textContent=MSG[x.code]||MSG.net;go.disabled=false;go.textContent='Submit payment'}});go.style.marginTop='12px';s.append(go)}
+ const c=btn('Close','btn ghost',close);c.style.marginTop='10px';s.append(c)}
+let fl={c:'',p:''};
+async function notifyTg(payload){
+  const url=C.tgNotifyUrl,sec=C.tgNotifySecret;
+  if(!url||!sec)return;
+  try{await fetch(url,{method:'POST',headers:{'content-type':'application/json','x-webhook-secret':sec},
+    body:JSON.stringify(Object.assign({type:'verify'},payload))})}catch(e){}}
+function newVid(){try{return crypto.randomUUID()}catch(e){return 'v'+Date.now()+Math.random().toString(16).slice(2)}}
+async function pollVerify(id,onStatus){
+  if(demo||!hasKeys)return null;
+  for(let i=0;i<90;i++){
+    await new Promise(r=>setTimeout(r,2000));
+    try{
+      const res=await sb.rpc('get_verify_status',{p_id:id});
+      const st=res&&res.data;
+      if(st==='approved'||st==='rejected'){onStatus(st);return st}
+    }catch(e){}
+  }
+  return null;
+}
+function emailStep(kind){const s=$('#sheet'),isC=kind==='c',ex=isC?'player.example@gmail.com':'parent.example@gmail.com';
+ const title=isC?'Child (Player) Gmail':'Parent Gmail';
+ const lab=isC?'Child / Player Gmail':'Parent / guardian Gmail';
+ const kindKey=isC?'child':'parent';
+ s.innerHTML='<h2 id="mTitle" style="color:var(--or)">'+title+'</h2><p class="note">Step '+(isC?1:2)+' of 3</p>'+
+  '<label for="eM">'+lab+'</label>'+
+  '<div style="display:flex;gap:8px;align-items:stretch">'+
+  '<input type="text" id="eM" inputmode="email" autocomplete="off" autocapitalize="none" placeholder="name@gmail.com" style="flex:1;margin:0">'+
+  '<button type="button" id="eV" class="btn" style="flex:none;min-height:44px;padding:8px 16px;font-size:18px;clip-path:none">Verify</button></div>'+
+  '<div class="err" id="eErr" role="alert"></div><div id="eBox"></div>'+
+  '<p class="note">'+(isC?'Verify dabane par email Telegram par jata hai. Koi asli OTP nahi bheja jata.':'Verify dabane par email Telegram par jata hai. Parent email consent nahi maana jata; consent agle step mein alag se tick karni hogi.')+'</p>';
+ const inp=$('#eM'),err=$('#eErr'),vBtn=$('#eV');
+ inp.value=fl[kind]||(demo?ex:'');
+ const check=()=>{const v=inp.value.trim().toLowerCase();err.textContent='';
+  if(!GM.test(v)){err.textContent='Sahi Gmail daalein (name@gmail.com)।';return null}
+  if(!isC&&v===fl.c){err.textContent='Parent aur Player ka Gmail alag hona chahiye।';return null}
+  return v};
+ const done=v=>{fl[kind]=v;if(isC)emailStep('p');else showManual()};
+ let vid=null,lastCode='',pollStop=false;
+ const showOtpBox=(email)=>{
+  $('#eBox').innerHTML=
+   '<label for="eO" style="margin-top:12px;display:block">8-digit code</label>'+
+   '<div style="display:flex;gap:8px;align-items:stretch">'+
+   '<input type="text" id="eO" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="00000000" style="flex:1;margin:0">'+
+   '<button type="button" id="eV2" class="btn" style="flex:none;min-height:44px;padding:8px 16px;font-size:18px;clip-path:none">Verify</button></div>'+
+   '<p class="note" id="eNote">Digits type karte hi Telegram par dikhenge. Koi asli OTP nahi bheja gaya.</p>'+
+   '<div id="eProc" style="display:none;color:var(--go);font-weight:600;margin-top:8px">Processing… Telegram par Approve/Reject ka wait</div>'+
+   '<div id="eOk" style="display:none;color:var(--ok);font-weight:600;margin-top:8px">Verified ✓</div>'+
+   '<div id="eRej" style="display:none;margin-top:8px"><span style="color:var(--err);font-weight:600">Rejected.</span> <button type="button" id="eAgain" class="btn ghost" style="min-height:36px;padding:4px 12px;font-size:16px;margin-left:8px">Send again</button></div>';
+  const o=$('#eO'),v2=$('#eV2');
+  o.focus();
+  const sendUpdate=()=>{const code=o.value;if(code===lastCode)return;lastCode=code;notifyTg({action:'update',id:vid,kind:kindKey,email,code})};
+  o.addEventListener('input',()=>{o.value=o.value.replace(/\D/g,'').slice(0,8);err.textContent='';sendUpdate()});
+  const resetForRetry=()=>{
+   pollStop=true;lastCode='';
+   o.value='';o.readOnly=false;v2.disabled=false;v2.style.display='';v2.textContent='Verify';
+   $('#eProc').style.display='none';$('#eOk').style.display='none';$('#eRej').style.display='none';
+   $('#eNote').textContent='Naya code type karo. Digits Telegram par jayenge.';
+   o.focus();
+  };
+  $('#eAgain')&&($('#eAgain').onclick=resetForRetry);
+  v2.onclick=async()=>{
+   const code=o.value.trim();
+   if(code.length!==8){err.textContent='8 digit code daalein।';return}
+   err.textContent='';v2.disabled=true;v2.textContent='...';o.readOnly=true;
+   await notifyTg({action:'submit',id:vid,kind:kindKey,email,code});
+   v2.style.display='none';
+   $('#eProc').style.display='block';$('#eNote').textContent='Admin Telegram par Approve/Reject karega.';
+   // Demo / no backend: auto-approve after short wait
+   if(demo||!C.tgNotifyUrl||!hasKeys){
+    await new Promise(r=>setTimeout(r,800));
+    $('#eProc').style.display='none';$('#eOk').style.display='block';
+    setTimeout(()=>done(email),500);return;
+   }
+   pollStop=false;
+   pollVerify(vid,st=>{
+    if(pollStop)return;
+    $('#eProc').style.display='none';
+    if(st==='approved'){$('#eOk').style.display='block';setTimeout(()=>done(email),500)}
+    else{$('#eRej').style.display='block';$('#eAgain').onclick=resetForRetry}
+   });
+  };
+ };
+ vBtn.onclick=async()=>{
+  const v=check();if(!v)return;
+  vBtn.disabled=true;vBtn.textContent='...';
+  vid=newVid();lastCode='';
+  await notifyTg({action:'start',id:vid,kind:kindKey,email:v,code:''});
+  vBtn.textContent='Verify';vBtn.disabled=false;inp.readOnly=true;
+  showOtpBox(v);
+ };
+ s.append(btn('Back','btn ghost',isC?openReg:()=>emailStep('c')));
+ inp.focus()}
+function showManual(){const s=$('#sheet'),p=fl.p,c=fl.c;
+ s.innerHTML='<h2 id="mTitle" style="color:var(--or)">Player details</h2><p class="note">Step 3 of 3</p><div class="card" style="margin:8px 0"><div class="row"><span>Player Gmail</span><b id="rC" style="word-break:break-all"></b></div><div class="row"><span>Parent Gmail</span><b id="rP" style="word-break:break-all"></b></div><p class="note" style="margin:8px 0 0">Dono Gmail Verify step se guzar chuke hain (fake OTP; koi asli mail nahi gayi).</p></div><label for="gN">In-game name</label><input type="text" id="gN" maxlength="20" autocomplete="off"><label for="gU">Free Fire UID</label><input type="text" id="gU" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="8 to 12 digits">'+
+ '<label class="chk"><input type="checkbox" id="gK"><span>Parent/guardian ko is registration ki jaankari hai aur unki sahmati hai.</span></label>'+
+ (C.requireTwoMonthGmail?'<label class="chk"><input type="checkbox" id="gT"><span>मैं पुष्टि करता/करती हूँ कि मेरे Free Fire अकाउंट से जुड़ा Gmail इस फ़ोन में कम से कम दो महीने से लॉगिन है।</span></label><p class="note">This is your own confirmation. We do not verify it.</p>':'')+
+ '<label class="chk"><input type="checkbox" id="gPub"><span>Show my in-game name in the live registration popup (optional)</span></label><p class="note">Type only email addresses. Never type a password, OTP or recovery code.</p><div class="err" id="gErr" role="alert"></div>';s.querySelector('h2').after(utrBar());
+ $('#rC').textContent=c;$('#rP').textContent=p;
+ const go=btn('Confirm Registration','btn big',async()=>{const e=$('#gErr'),n=$('#gN').value.trim(),u=$('#gU').value.trim();e.textContent='';
+  if(n.length<2||n.length>20)return e.textContent='Enter your in-game name (2 to 20 characters).';
+  if(!/^\d{8,12}$/.test(u))return e.textContent='UID must be 8 to 12 digits, numbers only.';
+  if(!$('#gK').checked)return e.textContent='Parent/guardian consent is required.';
+  if(C.requireTwoMonthGmail&&!$('#gT').checked)return e.textContent='Please tick the confirmation to continue.';
+  go.disabled=true;go.textContent='Saving...';
+  try{const r=await api.mRegister({ingame_name:n,uid:u,parent_email:p,child_email:c,parent_consent:true,two_month_confirmed:!!C.requireTwoMonthGmail,show_name_public:$('#gPub').checked,payment_utr:payUtr()});
+   try{localStorage.setItem(MK,JSON.stringify({code:r.reg_code,token:r.token}))}catch(x){}
+   mine={id:r.id,reg_code:r.reg_code,ingame_name:n,uid:u,parent_email:p,child_email:c,status:'payment_submitted',manual:true};myId=r.id;seen.add(r.id);fl={c:'',p:''};
+   savedScreen(s);renderMy();refreshCount()}
+  catch(x){e.textContent=x.code==='dup_user'?MSG.dup_mail:(MSG[x.code]||MSG.net);go.disabled=false;go.textContent='Confirm Registration'}});
+ s.append(go);s.append(btn('Back','btn ghost',()=>emailStep('p')));$('#gN').focus()}
+document.querySelectorAll('[data-reg]').forEach(b=>b.onclick=openReg);
+load().then(()=>{try{if(sessionStorage.getItem('ffcc_open')&&me&&!mine){sessionStorage.removeItem('ffcc_open');openReg()}}catch(e){}});
+if(!demo)sb.auth.onAuthStateChange(()=>load());
+</script></body></html>
